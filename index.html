@@ -290,7 +290,7 @@ section{padding-block:var(--pad)}
 .bar.show{transform:translate(-50%,0);visibility:visible}
 .bar p{margin:0;font:700 24px/1.15 var(--serif);color:var(--ink);font-variant-numeric:lining-nums}
 .bar .btn{flex:none;min-height:46px;padding:0 24px;font-size:15px;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 8px 18px -8px rgba(18,18,18,.4)}
-@media(max-width:680px){.bar{bottom:calc(8px + env(safe-area-inset-bottom));gap:10px;padding:8px 8px 8px 18px}.bar p{font-size:17px}.bar .btn{padding:0 14px;font-size:14px;min-height:44px}}
+@media(max-width:680px){.bar{bottom:calc(8px + env(safe-area-inset-bottom));gap:10px;padding:8px 8px 8px 18px}.bar p{font-size:24px}.bar p span{display:none}.bar .btn{padding:0 14px;font-size:14px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .say{display:inline-flex;align-items:center;gap:16px;margin:24px auto 4px;padding:13px 26px;transform:none;font:inherit}.say img{display:block;width:auto;height:42px}.tool-requirements{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px auto 8px}.tool-requirements li{background:var(--mist);border:1px solid #e2e9e5;border-radius:20px;padding:16px 22px;font-weight:400}.tool-requirements li:nth-child(2){background:var(--peach)}.tool-requirements li:nth-child(3){background:var(--sky)}
@@ -301,6 +301,18 @@ section{padding-block:var(--pad)}
 .nav .brand.kk{font-size:26px;line-height:1.3}
 .foot b.kk{font-weight:400;font-size:22px;color:#000}
 @media(max-width:680px){.nav .brand.kk{font-size:24px;text-align:center}}
+/* long Tamil labels must wrap on phones, otherwise the page grows wider than the screen */
+@media(max-width:900px){.ideas tbody{grid-template-columns:repeat(2,minmax(0,1fr))}.offer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){
+  .btn{white-space:normal;text-align:center;line-height:1.35;padding-block:10px;max-width:100%}
+  .label{white-space:normal;width:max-content;max-width:calc(100% - 16px);text-align:center;line-height:1.35;top:-36px}.sheet{padding-top:64px}
+  .ideas tbody tr{min-width:0;overflow-wrap:break-word}.ideas .name{font-size:20px}
+  .how-body{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:46px minmax(0,1fr)}
+  .bar .btn{white-space:nowrap}
+  .sheet ul{grid-template-columns:minmax(0,1fr)}.sheet li > span:last-child{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){.ideas tbody{grid-template-columns:minmax(0,1fr)}.arc li:nth-child(n){grid-template-columns:96px minmax(0,1fr);gap:14px}}
+@media(max-width:350px){.bar{gap:8px;padding-left:12px}.bar p{font-size:20px}.bar .btn{padding:0 10px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -324,7 +336,7 @@ section{padding-block:var(--pad)}
   <symbol id="i-file" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
 </svg>
 
-<div class="bar"><p>₹499 · AI அனிமேஷன் வீடியோ பிளேபுக்</p><a class="btn" data-link="playbook" href="#pricing">எனக்குப் பிளேபுக் வேண்டும்</a></div>
+<div class="bar"><p>₹499<span> · AI அனிமேஷன் வீடியோ பிளேபுக்</span></p><a class="btn" data-link="playbook" href="#pricing">எனக்குப் பிளேபுக் வேண்டும்</a></div>
 <main id="top">
 <div class="hero"><span class="ghost" aria-hidden="true"></span><header class="nav wrap"><a class="brand kk" href="#top" lang="en">KadhaiKalam</a><nav aria-label="முதன்மை"><ul><li><a href="#make">என்னென்ன வீடியோக்கள்</a></li><li><a href="#who">இது யாருக்கு?</a></li><li><a href="#how">எப்படி செயல்படும்</a></li><li><a href="#pricing">விலை</a></li><li><a href="#faq">கேள்விகள்</a></li></ul></nav><a class="btn" data-link="playbook" href="#pricing">எனக்குப் பிளேபுக் வேண்டும்</a></header>
 <div class="top wrap center"><div class="float pill sage f1" aria-hidden="true"><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:24px"></i><i style="--h:16px"></i><i style="--h:22px"></i><i style="--h:9px"></i></div><div class="float pill f2" aria-hidden="true"><span style="background:var(--butter)"><svg class="face" viewBox="0 0 100 70"><use href="#grin"/></svg></span><span style="background:var(--pink)"><svg class="face" viewBox="0 0 100 70"><use href="#smile"/></svg></span><span style="background:var(--aqua)"><svg class="face" viewBox="0 0 100 70"><use href="#talk"/></svg></span></div><h1><span><span class="sp">அனிமேஷன்</span> கற்காமலேயே, உங்கள் தொழிலுக்கான</span><span>கார்ட்டூன் விளம்பரத்தை நீங்களே உருவாக்குங்கள்!</span></h1><p class="sub">உங்கள் தொழிலைப் பற்றிச் சில கேள்விகளுக்குப் பதில் சொல்லுங்கள். குரலும் எழுத்தும் சேர்ந்த அனிமேஷன் வீடியோவை உருவாக்க இந்தப் பிளேபுக் படிப்படியாக வழிகாட்டும்.</p><p class="price">₹499 · AI அனிமேஷன் வீடியோ பிளேபுக்</p><a class="btn" data-link="playbook" href="#pricing">எனக்குப் பிளேபுக் வேண்டும்</a></div>
