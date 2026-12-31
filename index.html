@@ -313,6 +313,12 @@ section{padding-block:var(--pad)}
 }
 @media(max-width:380px){.ideas tbody{grid-template-columns:minmax(0,1fr)}.arc li:nth-child(n){grid-template-columns:96px minmax(0,1fr);gap:14px}}
 @media(max-width:350px){.bar{gap:8px;padding-left:12px}.bar p{font-size:20px}.bar .btn{padding:0 10px;font-size:12.5px}}
+/* phone video player with its own back button */
+.player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000}
+.player[open]{display:flex;flex-direction:column}
+.player button{align-self:flex-start;flex:none;margin:calc(10px + env(safe-area-inset-top)) 12px 10px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:600 16px var(--sans);cursor:pointer}
+.player video{flex:1;min-height:0;width:100%;object-fit:contain;padding-bottom:env(safe-area-inset-bottom)}
+html:has(.player[open]){overflow:hidden}
 </style>
 </head>
 <body>
@@ -371,10 +377,36 @@ const bar = document.querySelector(".bar");
 const showBar = () => bar.classList.toggle("show", document.querySelector("header.nav").getBoundingClientRect().bottom < 0);
 addEventListener("scroll", showBar, { passive: true }); showBar();
 
+/* Phones: the cards are small, so play in an overlay that has a clear way back.
+   The phone's own back button closes it too. */
+const phone = matchMedia("(max-width:680px), (max-height:500px) and (pointer:coarse)");
+const player = document.createElement("dialog");
+player.className = "player";
+player.innerHTML = '<button type="button">← பின்செல்</button><video controls playsinline controlslist="nofullscreen"></video>';
+document.body.append(player);
+const screen = player.querySelector("video");
+const openPlayer = r => {
+  document.querySelectorAll(".reel video").forEach(v => v.pause());
+  screen.poster = r.querySelector("img")?.src || "";
+  screen.src = r.dataset.video;
+  player.showModal();
+  history.pushState({ player: true }, "");
+  screen.play().catch(() => {});
+};
+player.querySelector("button").addEventListener("click", () => player.close());
+player.addEventListener("close", () => {
+  screen.pause();
+  screen.removeAttribute("src");
+  screen.load();
+  if (history.state?.player) history.back();
+});
+addEventListener("popstate", () => { if (player.open) player.close(); });
+
 /* Click a thumbnail to play its video with sound; only one plays at a time */
 document.querySelectorAll(".reel[data-video]").forEach(r => {
   if (!r.dataset.video) return;
   r.addEventListener("click", () => {
+    if (phone.matches) return openPlayer(r);
     if (r.querySelector("video")) return;
     const v = document.createElement("video");
     Object.assign(v, { src: r.dataset.video, poster: r.querySelector("img").src, controls: true, playsInline: true });
@@ -388,8 +420,6 @@ document.querySelectorAll(".reel[data-video]").forEach(r => {
     r.replaceChildren(v);
     v.play().catch(() => {});
     v.focus();
-    /* the hero cards are tiny on phones, so open those full screen */
-    if (innerWidth <= 680 && r.closest(".fan")) (v.requestFullscreen || v.webkitEnterFullscreen)?.call(v)?.catch?.(() => {});
   });
 });
 
